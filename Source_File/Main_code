@@ -1,0 +1,473 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// Patient Linked List
+struct Patient
+{
+int id;
+char name[50];
+int age;
+char disease[50];
+
+struct Patient *next;
+
+};
+
+// Queue Structure
+struct QueueNode
+{
+struct Patient data;
+struct QueueNode *next;
+};
+
+// Stack Structure
+struct StackNode
+{
+struct Patient data;
+struct StackNode *next;
+};
+
+// Global Pointers
+struct Patient *head = NULL;
+
+struct QueueNode *front = NULL;
+struct QueueNode *rear = NULL;
+
+struct StackNode *top = NULL;
+void registerPatient();
+void displayPatients();
+void searchPatient();
+
+void enqueuePatient();
+void dequeuePatient();
+
+int pushHistory(struct Patient p);
+void peekHistory();
+
+void deletePatient();
+void systemAnalytics();
+void registerPatient()
+{
+struct Patient *newNode;
+struct Patient *temp;
+
+newNode = (struct Patient *)malloc(sizeof(struct Patient));  
+
+if(newNode == NULL)  
+{  
+    printf("Memory allocation failed\n");  
+    return;  
+}  
+
+printf("Enter Patient ID: ");  
+scanf("%d", &newNode->id);  
+
+temp = head;  
+
+while(temp != NULL)  
+{  
+    if(temp->id == newNode->id)  
+    {  
+        printf("Patient ID already exists!\n");  
+        free(newNode);  
+        return;  
+    }  
+
+    temp = temp->next;  
+}  
+
+getchar();  
+
+printf("Enter Patient Name: ");  
+fgets(newNode->name, 50, stdin);  
+newNode->name[strcspn(newNode->name, "\n")] = '\0';  
+
+printf("Enter Age: ");  
+scanf("%d", &newNode->age);  
+
+getchar();  
+
+printf("Enter Disease: ");  
+fgets(newNode->disease, 50, stdin);  
+newNode->disease[strcspn(newNode->disease, "\n")] = '\0';  
+
+newNode->next = NULL;  
+
+if(head == NULL)  
+{  
+    head = newNode;  
+}  
+else  
+{  
+    temp = head;  
+
+    while(temp->next != NULL)  
+    {  
+        temp = temp->next;  
+    }  
+
+    temp->next = newNode;  
+}  
+
+printf("\nPatient Registered Successfully!\n");
+
+}
+void displayPatients()
+{
+struct Patient *temp;
+
+temp = head;  
+
+if(temp == NULL)  
+{  
+    printf("No Patients Found\n");  
+    return;  
+}  
+
+while(temp != NULL)  
+{  
+    printf("\nPatient ID: %d\n", temp->id);  
+    printf("Name: %s\n", temp->name);  
+    printf("Age: %d\n", temp->age);  
+    printf("Disease: %s\n", temp->disease);  
+
+    temp = temp->next;  
+}
+
+}
+void searchPatient()
+{
+struct Patient *temp;
+int searchId;
+int found = 0;
+
+if(head == NULL)  
+{  
+    printf("No Patients Available\n");  
+    return;  
+}  
+
+printf("Enter Patient ID to Search: ");  
+scanf("%d", &searchId);  
+
+temp = head;  
+
+while(temp != NULL)  
+{  
+    if(temp->id == searchId)  
+    {  
+        printf("\nPatient Found!\n");  
+        printf("Patient ID: %d\n", temp->id);  
+        printf("Name: %s\n", temp->name);  
+        printf("Age: %d\n", temp->age);  
+        printf("Disease: %s\n", temp->disease);  
+
+        found = 1;  
+        break;  
+    }  
+
+    temp = temp->next;  
+}  
+
+if(found == 0)  
+{  
+    printf("Patient Not Found\n");  
+}
+
+}
+void enqueuePatient()
+{
+struct Patient *temp;
+struct QueueNode *newNode;
+struct QueueNode *q;
+
+int id;  
+
+if(head == NULL)  
+{  
+    printf("No Registered Patients\n");  
+    return;  
+}  
+
+printf("Enter Patient ID: ");  
+scanf("%d", &id);  
+
+temp = head;  
+
+while(temp != NULL && temp->id != id)  
+{  
+    temp = temp->next;  
+}  
+
+if(temp == NULL)  
+{  
+    printf("Patient Not Found\n");  
+    return;  
+}  
+
+q = front;  
+
+while(q != NULL)  
+{  
+    if(q->data.id == id)  
+    {  
+        printf("Patient Already in Queue\n");  
+        return;  
+    }  
+
+    q = q->next;  
+}  
+
+newNode = malloc(sizeof(struct QueueNode));  
+
+if(newNode == NULL)  
+{  
+    printf("Memory Allocation Failed\n");  
+    return;  
+}  
+
+newNode->data = *temp;  
+newNode->data.next = NULL;  
+newNode->next = NULL;  
+
+if(front == NULL)  
+{  
+    front = rear = newNode;  
+}  
+else  
+{  
+    rear->next = newNode;  
+    rear = newNode;  
+}  
+
+printf("Patient Added to Queue Successfully\n");
+
+}
+int pushHistory(struct Patient p)
+{
+struct StackNode *newNode;
+
+newNode = malloc(sizeof(struct StackNode));  
+
+if(newNode == NULL)  
+{  
+    printf("Memory Allocation Failed\n");  
+    return 0;  
+}  
+
+newNode->data = p;  
+newNode->data.next = NULL;  
+
+newNode->next = top;  
+top = newNode;  
+
+return 1;
+
+}
+void dequeuePatient()
+{
+struct QueueNode *temp;
+
+if(front == NULL)  
+{  
+    printf("Queue is Empty\n");  
+    return;  
+}  
+
+temp = front;  
+
+if(pushHistory(temp->data) == 0)  
+{  
+    return;  
+}  
+
+printf("\nPatient Called for Consultation\n");  
+printf("Patient ID: %d\n", temp->data.id);  
+printf("Name: %s\n", temp->data.name);  
+
+front = front->next;  
+
+if(front == NULL)  
+{  
+    rear = NULL;  
+}  
+
+free(temp);  
+
+printf("Consultation Completed\n");
+
+}
+void peekHistory()
+{
+if(top == NULL)
+{
+printf("No Consultation History\n");
+return;
+}
+
+printf("\nLast Consulted Patient\n");  
+
+printf("Patient ID: %d\n", top->data.id);  
+printf("Name: %s\n", top->data.name);  
+printf("Age: %d\n", top->data.age);  
+printf("Disease: %s\n", top->data.disease);
+
+}
+void deletePatient()
+{
+struct Patient *temp;
+struct Patient *prev;
+struct QueueNode *q;
+
+int deleteId;  
+
+if(head == NULL)  
+{  
+    printf("No Patients Available\n");  
+    return;  
+}  
+
+printf("Enter Patient ID to Delete: ");  
+scanf("%d", &deleteId);  
+
+q = front;  
+
+while(q != NULL)  
+{  
+    if(q->data.id == deleteId)  
+    {  
+        printf("Patient is Waiting in Queue. Cannot Delete.\n");  
+        return;  
+    }  
+
+    q = q->next;  
+}  
+
+temp = head;  
+prev = NULL;  
+
+while(temp != NULL && temp->id != deleteId)  
+{  
+    prev = temp;  
+    temp = temp->next;  
+}  
+
+if(temp == NULL)  
+{  
+    printf("Patient Not Found\n");  
+    return;  
+}  
+
+if(prev == NULL)  
+{  
+    head = temp->next;  
+}  
+else  
+{  
+    prev->next = temp->next;  
+}  
+
+free(temp);  
+
+printf("Patient Deleted Successfully\n");
+
+}
+void systemAnalytics()
+{
+struct Patient *temp;
+struct QueueNode *q;
+
+int registered = 0;  
+int waiting = 0;  
+
+temp = head;  
+
+while(temp != NULL)  
+{  
+    registered++;  
+    temp = temp->next;  
+}  
+
+q = front;  
+
+while(q != NULL)  
+{  
+    waiting++;  
+    q = q->next;  
+}  
+
+printf("\n----- SYSTEM ANALYTICS -----\n");  
+
+printf("Total Registered Patients: %d\n", registered);  
+
+printf("Total Waiting Patients: %d\n", waiting);
+
+}
+int main()
+{
+int choice;
+
+while(1)  
+{  
+    printf("\n===== HOSPITAL PATIENT MANAGEMENT SYSTEM =====\n");  
+
+    printf("1. Register Patient\n");  
+    printf("2. Display Patients\n");  
+    printf("3. Search Patient\n");  
+    printf("4. Add Patient to Queue\n");  
+    printf("5. Call Patient for Consultation\n");  
+    printf("6. View Last Consulted Patient\n");  
+    printf("7. Delete Patient\n");  
+    printf("8. System Analytics\n");  
+    printf("9. Exit\n");  
+
+    printf("\nEnter your choice: ");  
+    scanf("%d", &choice);  
+
+    switch(choice)  
+    {  
+        case 1:  
+            registerPatient();  
+            break;  
+
+        case 2:  
+            displayPatients();  
+            break;  
+
+        case 3:  
+            searchPatient();  
+            break;  
+
+        case 4:  
+            enqueuePatient();  
+            break;  
+
+        case 5:  
+            dequeuePatient();  
+            break;  
+
+        case 6:  
+            peekHistory();  
+            break;  
+
+        case 7:  
+            deletePatient();  
+            break;  
+
+        case 8:  
+            systemAnalytics();  
+            break;  
+
+        case 9:  
+            printf("Thank You!\n");  
+            return 0;  
+
+        default:  
+            printf("Invalid Choice!\n");  
+    }  
+}  
+
+return 0;
+
+}
