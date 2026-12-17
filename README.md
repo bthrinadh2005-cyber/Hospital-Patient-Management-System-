@@ -2,7 +2,8 @@
 A menu-driven Hospital Patient Management System developed using C programming, implementing Linked List, Queue, and Stack for patient record management, consultation waiting lists, and history tracking.
 
 ## 1. Block Diagram
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/a1a983cc-4e8a-4eaf-936f-eb43d0c79cbf" />
+<img width="1536" height="1024" alt="2e9a7641104b1ee2160300265a0f34f8aecb9d7b222259be42780064ec9c4d84" src="https://github.com/user-attachments/assets/88888448-f9d6-49a8-b170-85206af23959" />
+
 
 
 ## 2. Project Overview
