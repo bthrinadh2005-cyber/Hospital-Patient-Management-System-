@@ -103,6 +103,7 @@ The Hospital Patient Management System demonstrates the implementation of fundam
 ## 12. Author
 
 **B.Thrinadh**
+
 **Project:** Hospital Patient Management System  
 **Domain:** C Programming and Data Structures  
 **Language:** C
