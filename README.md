@@ -101,7 +101,8 @@ The system also provides basic analytics to display the total number of register
 The Hospital Patient Management System demonstrates the implementation of fundamental data structures using C programming. By combining Linked List, Queue, and Stack, the application provides an organized approach to patient record management, consultation waiting lists, and consultation history. This project helps in understanding pointers, structures, dynamic memory allocation, and the practical application of data structures in software development.
 
 ## 12. Author
-B.Thrinadh
+
+**B.Thrinadh**
 **Project:** Hospital Patient Management System  
 **Domain:** C Programming and Data Structures  
 **Language:** C
